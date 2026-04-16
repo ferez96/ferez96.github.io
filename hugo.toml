@@ -1,6 +1,6 @@
-baseURL = "https://ferez96.github.io/"
+baseURL = "https://ferez96.com/"
 languageCode = "en-us"
-title = "ferez96 blog"
+title = "Ferez's blog"
 
 [params]
   description = "Personal blog powered by Hugo."

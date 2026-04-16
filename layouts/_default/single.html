@@ -1,7 +1,9 @@
 {{ define "main" }}
 <article>
-  <h1>{{ .Title }}</h1>
-  <p class="meta">{{ .Date.Format "2006-01-02" }}</p>
-  {{ .Content }}
+  <h1 class="mb-2">{{ .Title }}</h1>
+  <p class="text-muted small mb-4">{{ .Date.Format "2006-01-02" }}</p>
+  <div class="blog-content">
+    {{ .Content }}
+  </div>
 </article>
 {{ end }}
