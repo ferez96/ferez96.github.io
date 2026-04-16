@@ -1,0 +1,6 @@
+baseURL = "https://ferez96.github.io/"
+languageCode = "en-us"
+title = "ferez96 blog"
+
+[params]
+  description = "Personal blog powered by Hugo."

@@ -1,0 +1,15 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ if gt (len .Pages) 0 }}
+<ul class="post-list">
+  {{ range .Pages.ByDate.Reverse }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <small>{{ .Date.Format "2006-01-02" }}</small>
+  </li>
+  {{ end }}
+</ul>
+{{ else }}
+<p>No entries found.</p>
+{{ end }}
+{{ end }}

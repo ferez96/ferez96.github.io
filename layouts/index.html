@@ -1,0 +1,15 @@
+{{ define "main" }}
+<h1>Latest posts</h1>
+{{ if gt (len site.RegularPages) 0 }}
+<ul class="post-list">
+  {{ range site.RegularPages.ByDate.Reverse }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <small>{{ .Date.Format "2006-01-02" }}</small>
+  </li>
+  {{ end }}
+</ul>
+{{ else }}
+<p>No posts yet.</p>
+{{ end }}
+{{ end }}
