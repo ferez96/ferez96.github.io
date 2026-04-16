@@ -54,3 +54,7 @@ h1 {
 small {
   color: #6b7280;
 }
+
+.mermaid {
+  margin: 1.5rem 0;
+}
