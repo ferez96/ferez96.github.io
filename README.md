@@ -3,6 +3,7 @@
 Senior Backend & Distributed Systems Engineer portfolio.
 
 [![Uptime](https://img.shields.io/uptimerobot/ratio/m802983053-b20ddd308544ff80385727d6?style=flat-square)](https://uptimerobot.com/)
+[![pages-build-deployment](https://github.com/ferez96/ferez96.github.io/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/ferez96/ferez96.github.io/actions/workflows/pages/pages-build-deployment)
 [![Last Commit](https://img.shields.io/github/last-commit/ferez96/ferez96.github.io?style=flat-square)](https://github.com/ferez96/ferez96.github.io)
 [![Repo Size](https://img.shields.io/github/repo-size/ferez96/ferez96.github.io?style=flat-square)](https://github.com/ferez96/ferez96.github.io)
 
