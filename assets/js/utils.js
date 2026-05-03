@@ -80,9 +80,9 @@ function initThemeSystem() {
     if (t === 'auto') {
       btn.innerHTML = '<i class="bi bi-circle-half"></i>';
     } else if (t === 'dark') {
-      btn.innerHTML = '<i class="bi bi-sun-fill"></i>';
-    } else {
       btn.innerHTML = '<i class="bi bi-moon-stars"></i>';
+    } else {
+      btn.innerHTML = '<i class="bi bi-sun-fill"></i>';
     }
   }
 
