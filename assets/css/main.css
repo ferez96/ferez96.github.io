@@ -1,0 +1,346 @@
+/* ============================================================================
+   CUSTOM DESIGN SYSTEM & OVERRIDES
+   ============================================================================ */
+
+:root {
+  --color-primary: #0066cc;
+  --color-accent: #ff6b35;
+  --color-text: #1a1a1a;
+  --color-text-light: #666;
+  --color-border: #e0e0e0;
+  --bs-primary: #0066cc;
+  --bs-secondary: #6c757d;
+  --bs-success: #198754;
+  --bs-danger: #dc3545;
+  --bs-warning: #ffc107;
+  --bs-info: #0dcaf0;
+  --bs-light: #f8f9fa;
+  --bs-dark: #212529;
+}
+
+[data-bs-theme="dark"] {
+  --color-primary: #4d9fff;
+  --color-text: #f0f0f0;
+  --color-text-light: #b0b0b0;
+  --color-border: #333;
+  color-scheme: dark;
+}
+
+/* ============================================================================
+   TYPOGRAPHY & BASE
+   ============================================================================ */
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--color-text);
+  background-color: var(--bs-body-bg);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.btn {
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.2);
+}
+
+.btn-outline-secondary {
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn-outline-secondary:hover {
+  background-color: var(--bs-light);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: none;
+}
+
+/* ============================================================================
+   NAVBAR CUSTOMIZATION
+   ============================================================================ */
+
+.navbar {
+  background-color: var(--bs-body-bg) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  color: var(--color-text) !important;
+}
+
+.nav-link {
+  color: var(--color-text) !important;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-primary) !important;
+}
+
+/* ============================================================================
+   HERO SECTION
+   ============================================================================ */
+
+.hero {
+  padding: 6rem 0;
+  text-align: center;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  color: var(--color-text-light);
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+}
+
+/* ============================================================================
+   CARDS
+   ============================================================================ */
+
+.card {
+  border: 1px solid var(--color-border);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  height: 100%;
+}
+
+.card:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 8px 24px rgba(0, 102, 204, 0.1);
+  transform: translateY(-4px);
+}
+
+.card-title {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.card-text {
+  color: var(--color-text-light);
+}
+
+.card-meta {
+  font-size: 0.875rem;
+  color: var(--color-text-light);
+  margin-bottom: 1rem;
+}
+
+/* ============================================================================
+   TAGS & BADGES
+   ============================================================================ */
+
+.badge {
+  font-weight: 500;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.25rem;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.badge-primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.badge-secondary {
+  background-color: var(--color-border);
+  color: var(--color-text);
+}
+
+/* ============================================================================
+   CASE STUDY SECTION
+   ============================================================================ */
+
+.case-study {
+  border-left: 4px solid var(--color-primary);
+  padding-left: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.case-study h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.75rem;
+}
+
+.case-study h3 {
+  color: var(--color-primary);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.case-study ul {
+  margin-left: 1rem;
+  color: var(--color-text-light);
+  line-height: 1.8;
+}
+
+/* ============================================================================
+   EXPERTISE CHIPS
+   ============================================================================ */
+
+.chip {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: var(--bs-light);
+  border: 1px solid var(--color-border);
+  border-radius: 2rem;
+  font-weight: 500;
+  margin-right: 0.5rem;
+  margin-bottom: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+[data-bs-theme="dark"] .chip {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: scale(1.05);
+}
+
+/* ============================================================================
+   SECTION STYLING
+   ============================================================================ */
+
+.section-header {
+  margin-bottom: 3rem;
+}
+
+.section-header h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.section-header p {
+  font-size: 1.1rem;
+  color: var(--color-text-light);
+  max-width: 700px;
+}
+
+/* ============================================================================
+   DARK MODE SUPPORT
+   ============================================================================ */
+
+[data-bs-theme="dark"] {
+  --bs-body-bg: #1a1a1a;
+  --bs-body-color: #f0f0f0;
+  --bs-border-color: #333;
+  --bs-light: #2d2d2d;
+}
+
+[data-bs-theme="dark"] .btn-outline-secondary {
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+[data-bs-theme="dark"] .card {
+  background-color: #1f1f1f;
+  border-color: var(--color-border);
+}
+
+[data-bs-theme="dark"] .navbar {
+  background-color: rgba(26, 26, 26, 0.95) !important;
+}
+
+[data-bs-theme="dark"] .bg-body-secondary {
+  --bs-bg-opacity: 1;
+  background-color: rgba(45, 45, 45, var(--bs-bg-opacity)) !important;
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 3rem 0;
+    min-height: auto;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.75rem;
+  }
+
+  .case-study {
+    padding-left: 1rem;
+  }
+
+  .navbar-nav {
+    gap: 0.5rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 2rem 0;
+  }
+
+  .hero h1 {
+    font-size: 1.5rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .card {
+    margin-bottom: 1rem;
+  }
+
+  .chip {
+    font-size: 0.85rem;
+    padding: 0.35rem 0.75rem;
+  }
+}
