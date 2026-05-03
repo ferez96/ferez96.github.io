@@ -15,7 +15,7 @@ Senior Backend & Distributed Systems Engineer portfolio.
 | Page | URL | Status |
 |------|-----|--------|
 | Home | `/` | ✅ Live |
-| Blog | `/blog/` | ✅ Live ([external](https:/github.com/ferez96/blog)) |
+| Blog | `/blog/` | ✅ Live ([external](/ferez96/blog)) |
 
 ---
 
