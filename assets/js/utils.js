@@ -58,10 +58,9 @@ function setActiveNavLink() {
 }
 
 /**
- * Initialize dark mode toggle
+ * Initialize theme system (light, dark, auto)
  */
-function initDarkMode() {
-  const theme = localStorage.getItem('theme') || 'auto';
+function initThemeSystem() {
   const htmlElement = document.documentElement;
 
   function applyTheme(t) {
@@ -79,8 +78,7 @@ function initDarkMode() {
     if (!btn) return;
 
     if (t === 'auto') {
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      btn.innerHTML = prefersDark ? '<i class="bi bi-sun-fill"></i>' : '<i class="bi bi-moon-stars"></i>';
+      btn.innerHTML = '<i class="bi bi-circle-half"></i>';
     } else if (t === 'dark') {
       btn.innerHTML = '<i class="bi bi-sun-fill"></i>';
     } else {
@@ -88,12 +86,14 @@ function initDarkMode() {
     }
   }
 
-  // Apply initial theme
-  applyTheme(theme);
+  function attachThemeToggleHandler() {
+    const themeBtn = document.getElementById('themeToggle');
+    if (!themeBtn) {
+      // Button not ready yet, retry
+      setTimeout(attachThemeToggleHandler, 100);
+      return;
+    }
 
-  // Theme toggle button
-  const themeBtn = document.getElementById('themeToggle');
-  if (themeBtn) {
     themeBtn.addEventListener('click', () => {
       const current = localStorage.getItem('theme') || 'auto';
       let next = 'light';
@@ -105,6 +105,13 @@ function initDarkMode() {
       applyTheme(next);
     });
   }
+
+  // Apply initial theme from storage
+  const theme = localStorage.getItem('theme') || 'auto';
+  applyTheme(theme);
+
+  // Attach handler to toggle button (wait if not ready)
+  attachThemeToggleHandler();
 
   // Listen for system preference changes
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
@@ -125,11 +132,14 @@ async function initPage() {
     loadComponent('/components/footer.html', 'footer'),
   ]);
 
+  // Small delay to ensure DOM is updated
+  await new Promise(resolve => setTimeout(resolve, 50));
+
   // Set active nav link after components load
   setActiveNavLink();
 
-  // Initialize dark mode
-  initDarkMode();
+  // Initialize theme system (light, dark, auto) after header loads
+  initThemeSystem();
 }
 
 // Run on DOM ready
