@@ -45,88 +45,6 @@
         </div>
       </div>
     </section>
-    
-    <!--
-    <section class="py-5" id="work">
-      <div class="container-lg">
-        <div class="section-header">
-          <h2>Featured Systems</h2>
-          <p>
-            Architectural challenges solved and systems designed in production environments
-          </p>
-        </div>
-
-        <div class="row g-4">
-          <div class="col-lg-6 col-xl-4">
-            <div class="card h-100">
-              <div class="card-body">
-                <h3 class="card-title">Real-Time Event Pipeline</h3>
-                <p class="card-meta">Architecture • Infrastructure</p>
-                <p class="card-text">
-                  High-throughput event streaming system processing 100k+ events/sec with
-                  sub-100ms latency guarantees and exactly-once delivery semantics.
-                </p>
-                <div class="mt-3">
-                  <span class="badge badge-primary">Kafka</span>
-                  <span class="badge badge-secondary">PostgreSQL</span>
-                  <span class="badge badge-secondary">Go</span>
-                </div>
-              </div>
-              <div class="card-footer bg-transparent border-top-0">
-                <a href="/systems/" class="text-decoration-none">Read case study →</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6 col-xl-4">
-            <div class="card h-100">
-              <div class="card-body">
-                <h3 class="card-title">Monolith Migration</h3>
-                <p class="card-meta">Architecture • DevOps</p>
-                <p class="card-text">
-                  Migrated monolithic application to microservices with zero downtime, improving
-                  deployment velocity by 10x while maintaining database consistency.
-                </p>
-                <div class="mt-3">
-                  <span class="badge badge-primary">Kubernetes</span>
-                  <span class="badge badge-secondary">Docker</span>
-                  <span class="badge badge-secondary">Go</span>
-                </div>
-              </div>
-              <div class="card-footer bg-transparent border-top-0">
-                <a href="/systems/" class="text-decoration-none">Read case study →</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6 col-xl-4">
-            <div class="card h-100">
-              <div class="card-body">
-                <h3 class="card-title">Observability Platform</h3>
-                <p class="card-meta">Systems • Infrastructure</p>
-                <p class="card-text">
-                  Built distributed tracing system enabling self-service debugging, reducing
-                  MTTR by 60% and improving operational efficiency across engineering teams.
-                </p>
-                <div class="mt-3">
-                  <span class="badge badge-primary">Jaeger</span>
-                  <span class="badge badge-secondary">OpenTelemetry</span>
-                  <span class="badge badge-secondary">Go</span>
-                </div>
-              </div>
-              <div class="card-footer bg-transparent border-top-0">
-                <a href="/systems/" class="text-decoration-none">Read case study →</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="text-center mt-4">
-          <a href="/systems/" class="btn btn-outline-secondary">View All Systems</a>
-        </div>
-      </div>
-    </section>
-    -->
 
     <!-- Latest Writing -->
     <section class="py-5 bg-body-secondary">
@@ -138,9 +56,7 @@
           </p>
         </div>
 
-        <div class="row g-4" id="blog-articles">
-          <!-- Dynamically loaded articles - fallback content below -->
-        </div>
+        <div class="row g-4" id="blog-articles"></div>
         <div class="text-center mt-4">
           <a href="/blog" class="btn btn-secondary">View All Articles</a>
         </div>
@@ -170,9 +86,8 @@
               well-defined systems, making pragmatic trade-offs between speed, scalability, and reliability.
             </p>
             <p class="text-muted">
-              After reassessing my direction over the past months, my long-term goal is clear: <strong>build large-scale
-              distributed systems</strong>. With experience at Axon, TEKO Vietnam, and VNG, I've developed a strong foundation
-              for this path.
+              My direction is building <strong>higher-scale distributed systems</strong>. Experience at Axon, TEKO Vietnam,
+              and VNG has built a strong foundation for this path.
             </p>
           </div>
         </div>
@@ -188,39 +103,34 @@
 
         <div class="row g-4 mb-5">
           <div class="col-md-6 col-lg-4">
-            <div class="h-100">
-              <h3 class="h5 mb-2">
-                <i class="bi bi-diagram-3-fill text-primary me-2"></i>Distributed Systems Design
-              </h3>
-              <p class="text-muted">
-                Service decomposition, domain modeling, and architecture patterns. Data consistency,
-                fault tolerance, and reliability at scale.
-              </p>
-            </div>
+            <h3 class="h5 mb-2">
+              <i class="bi bi-diagram-3-fill text-primary me-2"></i>Distributed Systems Design
+            </h3>
+            <p class="text-muted">
+              Decomposing services along the right domain boundaries, not just convenient ones.
+              Designing new services to fit cleanly into existing complex systems without introducing
+              new failure modes. Building for data consistency and fault tolerance before they become incidents.
+            </p>
           </div>
 
           <div class="col-md-6 col-lg-4">
-            <div class="h-100">
-              <h3 class="h5 mb-2">
-                <i class="bi bi-lightning-charge-fill text-primary me-2"></i>High-Throughput Systems
-              </h3>
-              <p class="text-muted">
-                Event-driven architectures, data pipelines, and systems processing millions of transactions
-                at scale. Performance optimization under constraints.
-              </p>
-            </div>
+            <h3 class="h5 mb-2">
+              <i class="bi bi-lightning-charge-fill text-primary me-2"></i>High-Throughput Systems
+            </h3>
+            <p class="text-muted">
+              Event-driven architectures and data pipelines that hold up under real load.
+              Performance work that starts from understanding the bottleneck, not guessing at it.
+            </p>
           </div>
 
           <div class="col-md-6 col-lg-4">
-            <div class="h-100">
-              <h3 class="h5 mb-2">
-                <i class="bi bi-graph-up-arrow text-primary me-2"></i>Production Excellence
-              </h3>
-              <p class="text-muted">
-                Observability, incident response, and operational maturity. Designing systems that are
-                observable and maintainable in production.
-              </p>
-            </div>
+            <h3 class="h5 mb-2">
+              <i class="bi bi-graph-up-arrow text-primary me-2"></i>Production Excellence
+            </h3>
+            <p class="text-muted">
+              Obsessive about observability because systems fail in ways you don't predict.
+              Operational maturity built from being on-call, not just building the thing.
+            </p>
           </div>
         </div>
 
@@ -232,34 +142,28 @@
           </p>
           <div class="row g-4">
             <div class="col-md-6 col-lg-4">
-              <div>
-                <h5 class="h6 mb-2">
-                  <i class="bi bi-lightning-fill text-primary me-2"></i>Database Performance
-                </h5>
-                <p class="small text-muted">
-                  Optimization, scaling, and design patterns for high-throughput data systems.
-                </p>
-              </div>
+              <h5 class="h6 mb-2">
+                <i class="bi bi-lightning-fill text-primary me-2"></i>Database Performance
+              </h5>
+              <p class="small text-muted">
+                Optimization, scaling, and design patterns for high-throughput data systems.
+              </p>
             </div>
             <div class="col-md-6 col-lg-4">
-              <div>
-                <h5 class="h6 mb-2">
-                  <i class="bi bi-diagram-2-fill text-primary me-2"></i>Async Pipelines
-                </h5>
-                <p class="small text-muted">
-                  Building reliable, scalable asynchronous processing systems and workflows.
-                </p>
-              </div>
+              <h5 class="h6 mb-2">
+                <i class="bi bi-diagram-2-fill text-primary me-2"></i>Async Pipelines
+              </h5>
+              <p class="small text-muted">
+                Building reliable, scalable asynchronous processing systems and workflows.
+              </p>
             </div>
             <div class="col-md-6 col-lg-4">
-              <div>
-                <h5 class="h6 mb-2">
-                  <i class="bi bi-arrow-repeat text-primary me-2"></i>Event-Driven Systems
-                </h5>
-                <p class="small text-muted">
-                  Event sourcing, CQRS, and event-driven architectures at scale.
-                </p>
-              </div>
+              <h5 class="h6 mb-2">
+                <i class="bi bi-arrow-repeat text-primary me-2"></i>Event-Driven Systems
+              </h5>
+              <p class="small text-muted">
+                Event sourcing, CQRS, and event-driven architectures at scale.
+              </p>
             </div>
           </div>
         </div>
@@ -296,40 +200,45 @@
         </div>
 
         <div class="row g-4">
-          <div class="col-md-6">
+          <div class="col-md-6 col-lg-4">
             <div class="card h-100">
               <div class="card-body">
-                <h3 class="card-title">Release Velocity</h3>
-                <p class="card-meta">Extract Monolith to Microservices</p>
+                <h3 class="card-title">Cutting Weeks of Coordination Down to Days</h3>
+                <p class="card-meta">Monolith to Microservice Migration</p>
                 <p class="card-text">
-                  Reduced release cycles from <strong>days to hours</strong> through strategic service
-                  extraction and deployment infrastructure redesign. Enabled independent team deployments.
+                  Led extraction of a core domain from a monolith into a dedicated microservice.
+                  Established single ownership of the data model, eliminating cross-team coordination
+                  and cutting operational work from <strong>weeks to days</strong>. Delivered a clean,
+                  authoritative API that both frontend and downstream services can reliably build on.
                 </p>
               </div>
             </div>
           </div>
 
-          <div class="col-md-6">
+          <div class="col-md-6 col-lg-4">
             <div class="card h-100">
               <div class="card-body">
-                <h3 class="card-title">AI-Powered Systems</h3>
+                <h3 class="card-title">Evolving an AI Pipeline Under Real Constraints</h3>
                 <p class="card-meta">Backend AI Integration Workflows</p>
                 <p class="card-text">
-                  Designed backend workflows integrating AI-powered pipelines (e.g., face re-identification
-                  in long-form video processing) with cost and latency trade-offs.
+                  Led design and implementation of new AI capabilities, including face re-identification
+                  in long-form video, adapted into an existing production pipeline. The core challenge
+                  was navigating complexity vs. latency trade-offs within a system that was already live,
+                  while aligning with product timelines to deliver without compromise.
                 </p>
               </div>
             </div>
           </div>
 
-          <div class="col-md-6">
+          <div class="col-md-6 col-lg-4">
             <div class="card h-100">
               <div class="card-body">
-                <h3 class="card-title">High-Volume Financial Transactions</h3>
+                <h3 class="card-title">Keeping a Money Service Honest at Scale</h3>
                 <p class="card-meta">Financial Transaction Systems</p>
                 <p class="card-text">
-                  Developed backend systems processing <strong>high-volume financial transactions and
-                  workloads at scale</strong> with strict accuracy and consistency requirements.
+                  Maintained and extended a high-consistency backend service handling real financial
+                  transactions. Tackled performance bottlenecks on large tables by diagnosing slow queries
+                  and shipping fixes that kept the system reliable as data volume grew.
                 </p>
               </div>
             </div>
