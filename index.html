@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="Distributed Systems Engineer. Building scalable infrastructure and resilient systems at scale."
+    content="Senior backend and distributed systems engineer. 7+ years running large-scale systems in production, now building with AI and agent systems."
   />
   <title>Ferez - Distributed Systems Engineer</title>
   <link rel="canonical" href="https://ferez96.com/" />
@@ -52,7 +52,7 @@
           <h1>Senior Backend & Distributed Systems Engineer</h1>
           <p class="lead text-muted mt-3">
             7+ years designing and operating large-scale, high-throughput systems in production.
-            Building reliable, scalable services with end-to-end ownership from architecture to operations.
+            Now combining that experience, engineering foundations and AI tools to create real value.
           </p>
           <div class="mt-4 d-flex flex-wrap justify-content-center gap-2">
             <a href="#about" class="btn btn-primary btn-lg">Learn More</a>
@@ -101,8 +101,13 @@
               I work across product, frontend, AI, and infrastructure teams to drive ambiguous problems into
               well-defined systems, making pragmatic trade-offs between speed, scalability, and reliability.
             </p>
+            <p class="text-muted mb-3">
+              AI now writes a growing share of the code. I see the engineer's place in deciding what to build,
+              <strong>knowing the limits of the risk</strong>, and being able to show that the result is right.
+              That is how I work with AI, and why I build my own agent systems.
+            </p>
             <p class="text-muted">
-              My direction is building <strong>higher-scale distributed systems</strong>. Experience at Axon, TEKO Vietnam,
+              My direction is building <strong>higher-scale distributed systems</strong>, with AI as part of the work. Experience at Axon, TEKO Vietnam,
               and VNG has built a strong foundation for this path.
             </p>
           </div>
@@ -154,7 +159,9 @@
               <i class="bi bi-robot text-primary me-2"></i>AI Automation & Agent Systems
             </h3>
             <p class="text-muted">
-              Automating work with AI and building agent systems.
+              Automating work with AI and building agent systems that can be verified:
+              answers that cite their sources, guardrails enforced by code, and checks that
+              catch failures before I rely on the result.
             </p>
           </div>
         </div>
@@ -352,31 +359,52 @@
       </div>
     </section>
 
-    <!-- Projects -->
-    <section class="py-5" id="projects">
+    <!-- AI Products -->
+    <section class="py-5" id="ai">
       <div class="container-lg">
         <div class="section-header">
-          <h2>Projects</h2>
+          <h2>AI Products I Built for Myself</h2>
+          <p>Tools for my own work, built to be checked and not just trusted</p>
         </div>
 
         <div class="row g-4">
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6">
             <article class="card h-100">
               <div class="card-body">
-                <h3 class="card-title">Progames</h3>
-                <p class="card-meta">Go, SQLite, Docker, HTMX</p>
+                <h3 class="card-title">Agent harness</h3>
+                <p class="card-meta">Claude Code, Python, Go</p>
                 <p class="card-text">
-                  Players submit Go bots that compete at Caro (Gomoku). The system compiles them, runs them in isolated containers and replays each match move by move.
+                  The system my coding agents run in: a crew of review agents, guardrails enforced by code instead of prompts, health checks that catch silent failures, and a Telegram bridge. Backed by 500+ tests.
                 </p>
               </div>
-              <div class="card-footer bg-transparent border-top-0">
-                <a href="https://github.com/ferez96/progames" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
-                  View on GitHub
-                </a>
-              </div>
+              <div class="card-footer bg-transparent border-top-0 card-meta mb-0">Private repository</div>
             </article>
           </div>
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6">
+            <article class="card h-100">
+              <div class="card-body">
+                <h3 class="card-title">jarvis-agent</h3>
+                <p class="card-meta">Python, Chroma, MCP</p>
+                <p class="card-text">
+                  Retrieval over my own notes in Vietnamese and English. Indexing runs locally, access is read-only, and coding agents query it through MCP.
+                </p>
+              </div>
+              <div class="card-footer bg-transparent border-top-0 card-meta mb-0">Private repository</div>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="card h-100">
+              <div class="card-body">
+                <h3 class="card-title">repo-inspector</h3>
+                <p class="card-meta">Python</p>
+                <p class="card-text">
+                  A code knowledge base where every claim cites its evidence in the source, so an answer can be checked instead of trusted.
+                </p>
+              </div>
+              <div class="card-footer bg-transparent border-top-0 card-meta mb-0">Private repository</div>
+            </article>
+          </div>
+          <div class="col-md-6">
             <article class="card h-100">
               <div class="card-body">
                 <h3 class="card-title">career-path</h3>
@@ -392,7 +420,35 @@
               </div>
             </article>
           </div>
-          <div class="col-md-6 col-lg-4">
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="py-5" id="projects">
+      <div class="container-lg">
+        <div class="section-header">
+          <h2>Other Projects</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <article class="card h-100">
+              <div class="card-body">
+                <h3 class="card-title">Progames</h3>
+                <p class="card-meta">Go, SQLite, Docker, HTMX</p>
+                <p class="card-text">
+                  Players submit Go bots that compete at Caro (Gomoku). The system compiles them, runs them in isolated containers and replays each match move by move.
+                </p>
+              </div>
+              <div class="card-footer bg-transparent border-top-0">
+                <a href="https://github.com/ferez96/progames" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+                  View on GitHub
+                </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6">
             <article class="card h-100">
               <div class="card-body">
                 <h3 class="card-title">Road2BlackRed</h3>
