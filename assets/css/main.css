@@ -89,6 +89,33 @@ a[href^="http"]:not([href^="https://ferez96.com"])::after {
    NAVBAR CUSTOMIZATION
    ============================================================================ */
 
+/* The navbar is injected here. The wrapper has to be the sticky element, since
+   the navbar cannot stick outside it, and it holds the space until it loads. */
+#header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  min-height: 63px;
+}
+
+/* Hidden until reached with the keyboard */
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 0.75rem;
+  z-index: 1030;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--bs-body-bg);
+}
+
+main:focus {
+  outline: none;
+}
+
 .navbar {
   background-color: var(--bs-body-bg) !important;
   backdrop-filter: blur(10px);
@@ -174,6 +201,18 @@ a[href^="http"]:not([href^="https://ferez96.com"])::after {
   margin-bottom: 1rem;
 }
 
+/* Hold the space for the article cards until they load, so the page does not
+   jump. blog-loader.js adds .is-unavailable when there is nothing to show. */
+#blog-articles:empty:not(.is-unavailable) {
+  min-height: 50rem;
+}
+
+@media (min-width: 768px) {
+  #blog-articles:empty:not(.is-unavailable) {
+    min-height: 17rem;
+  }
+}
+
 /* ============================================================================
    TAGS & BADGES
    ============================================================================ */
@@ -210,17 +249,10 @@ a[href^="http"]:not([href^="https://ferez96.com"])::after {
   font-weight: 500;
   margin-right: 0.5rem;
   margin-bottom: 0.75rem;
-  transition: all 0.2s ease;
 }
 
 [data-bs-theme="dark"] .chip {
   background-color: rgba(255, 255, 255, 0.05);
-}
-
-.chip:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-  transform: scale(1.05);
 }
 
 /* ============================================================================
@@ -242,9 +274,9 @@ a[href^="http"]:not([href^="https://ferez96.com"])::after {
   max-width: 700px;
 }
 
-/* Keep anchored sections clear of the sticky navbar */
-section[id] {
-  scroll-margin-top: 4.5rem;
+/* Keep anchored sections and focused links clear of the sticky navbar */
+html {
+  scroll-padding-top: 4.5rem;
 }
 
 /* ============================================================================
@@ -270,6 +302,7 @@ section[id] {
   --bs-body-color: #f0f0f0;
   --bs-border-color: #333;
   --bs-light: #2d2d2d;
+  --bs-secondary-color: rgba(222, 226, 230, 0.8); /* muted text, 4.5:1 on section backgrounds */
 }
 
 [data-bs-theme="dark"] .btn-outline-secondary {

@@ -194,6 +194,7 @@ async function loadBlogArticles() {
     let articles = await fetchRssFeed();
 
     if (articles.length === 0) {
+      container.classList.add('is-unavailable');
       console.info('No articles loaded from RSS, keeping fallback content');
       return;
     }
@@ -214,6 +215,7 @@ async function loadBlogArticles() {
 
     console.log('Blog articles loaded successfully');
   } catch (error) {
+    container.classList.add('is-unavailable');
     console.error('Error loading blog articles:', error);
     // Silently fail - keep fallback articles
   }
