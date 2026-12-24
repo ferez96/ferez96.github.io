@@ -119,7 +119,7 @@ function createArticleCard(article) {
           </p>
         </div>
         <div class="card-footer bg-transparent border-top-0">
-          <a href="${escapeHtml(article.url)}" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+          <a href="${escapeHtml(article.url)}" class="text-decoration-none">
             Read article →
           </a>
         </div>

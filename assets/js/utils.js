@@ -77,6 +77,10 @@ function initThemeSystem() {
     const btn = document.getElementById('themeToggle');
     if (!btn) return;
 
+    const label = `Theme: ${t}. Click to change`;
+    btn.title = label;
+    btn.setAttribute('aria-label', label);
+
     if (t === 'auto') {
       btn.innerHTML = '<i class="bi bi-circle-half"></i>';
     } else if (t === 'dark') {
@@ -123,6 +127,25 @@ function initThemeSystem() {
 }
 
 /**
+ * On small screens, close the menu after a section link is tapped, then scroll
+ * to the section. Otherwise the open menu covers the section it leads to.
+ */
+function closeMenuOnSectionLink() {
+  const menu = document.getElementById('navbarNav');
+  if (!menu || typeof bootstrap === 'undefined') return;
+
+  menu.querySelectorAll('.nav-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      const target = link.hash && document.getElementById(link.hash.slice(1));
+      if (!target || !menu.classList.contains('show')) return;
+
+      menu.addEventListener('hidden.bs.collapse', () => target.scrollIntoView(), { once: true });
+      bootstrap.Collapse.getOrCreateInstance(menu).hide();
+    });
+  });
+}
+
+/**
  * Initialize page
  */
 async function initPage() {
@@ -137,6 +160,7 @@ async function initPage() {
 
   // Set active nav link after components load
   setActiveNavLink();
+  closeMenuOnSectionLink();
 
   // Initialize theme system (light, dark, auto) after header loads
   initThemeSystem();

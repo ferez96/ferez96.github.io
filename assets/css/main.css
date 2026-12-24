@@ -152,7 +152,8 @@ a[href^="http"]:not([href^="https://ferez96.com"])::after {
   height: 100%;
 }
 
-.card:hover {
+/* Only cards that lead somewhere react to the pointer */
+.card:has(a[href]):hover {
   border-color: var(--color-primary);
   box-shadow: 0 8px 24px rgba(0, 102, 204, 0.1);
   transform: translateY(-4px);
