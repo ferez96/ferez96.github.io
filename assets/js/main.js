@@ -6,17 +6,20 @@
   'use strict';
 
   /**
-   * Enhance card interactions
+   * Make a card with a link clickable as a whole. The click goes through the
+   * link itself, so it opens the same way (same tab or new tab) as the link.
    */
   function enhanceCards() {
-    const cards = document.querySelectorAll('.card');
+    const cards = document.querySelectorAll('.card:not([data-enhanced])');
     cards.forEach((card) => {
       const link = card.querySelector('a[href]');
       if (link) {
+        card.dataset.enhanced = 'true';
         card.style.cursor = 'pointer';
         card.addEventListener('click', function (e) {
-          if (e.target.tagName === 'A') return;
-          window.location.href = link.href;
+          if (e.target.closest('a')) return;
+          if (window.getSelection().toString()) return;
+          link.click();
         });
       }
     });
@@ -42,6 +45,8 @@
    * Initialize animations on scroll
    */
   function initScrollAnimations() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -70,6 +75,9 @@
     handleSmoothScroll();
     initScrollAnimations();
   }
+
+  // blog-loader.js calls this after it adds the article cards
+  window.enhanceCards = enhanceCards;
 
   // Run when DOM is ready
   if (document.readyState === 'loading') {

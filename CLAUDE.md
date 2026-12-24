@@ -28,7 +28,7 @@ Plain HTML/CSS/JS site with no build tooling, no frameworks, no package manager.
 
 **Theme system:** Three states (`light` / `dark` / `auto`), cycled by the toggle button in the header. State stored in `localStorage`. `auto` follows `prefers-color-scheme`. Applied via `data-bs-theme` on `<html>`.
 
-**Blog loading:** `blog-loader.js` fetches the RSS feed at `https://ferez96.com/blog/index.xml` (external repo: https://github.com/ferez96/blog), parses up to 5 articles, and injects cards into `#blog-articles` on the homepage. Silently falls back to empty section on failure.
+**Blog loading:** `blog-loader.js` fetches the RSS feed at `https://ferez96.com/blog/index.xml` (external repo: https://github.com/ferez96/blog), parses up to 3 articles, and injects cards into `#blog-articles` on the homepage. Silently falls back to empty section on failure.
 
 **Pages**
 
@@ -36,4 +36,4 @@ Plain HTML/CSS/JS site with no build tooling, no frameworks, no package manager.
 |------|-------|
 | `index.html` | `/` (homepage) |
 
-**CSS:** `assets/css/main.css` is the single stylesheet. Bootstrap 5 (CDN) plus Bootstrap Icons (CDN) provide the base. Custom classes: `.hero`, `.section-header`, `.card-meta`, `.chip`, `.badge-primary`, `.badge-secondary`.
+**CSS:** `assets/css/main.css` is the single stylesheet. Bootstrap 5 (CDN) plus Bootstrap Icons (CDN) provide the base. Custom classes: `.hero`, `.section-header`, `.card-meta`, `.chip`, `.timeline-item`, `.badge-primary`, `.badge-secondary`.

@@ -53,6 +53,16 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Marks links that leave ferez96.com. The text after "/" is for screen readers. */
+a[href^="http"]:not([href^="https://ferez96.com"])::after {
+  content: "\f1c5";
+  content: "\f1c5" / " (external site)";
+  margin-left: 0.35em;
+  font-family: "bootstrap-icons";
+  font-size: 0.75em;
+  opacity: 0.75;
+}
+
 .btn {
   font-weight: 500;
   transition: all 0.2s ease;
@@ -78,6 +88,33 @@ a:hover {
 /* ============================================================================
    NAVBAR CUSTOMIZATION
    ============================================================================ */
+
+/* The navbar is injected here. The wrapper has to be the sticky element, since
+   the navbar cannot stick outside it, and it holds the space until it loads. */
+#header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  min-height: 63px;
+}
+
+/* Hidden until reached with the keyboard */
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 0.75rem;
+  z-index: 1030;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--bs-body-bg);
+}
+
+main:focus {
+  outline: none;
+}
 
 .navbar {
   background-color: var(--bs-body-bg) !important;
@@ -139,11 +176,11 @@ a:hover {
 .card {
   border: 1px solid var(--color-border);
   transition: all 0.3s ease;
-  cursor: pointer;
   height: 100%;
 }
 
-.card:hover {
+/* Only cards that lead somewhere react to the pointer */
+.card:has(a[href]):hover {
   border-color: var(--color-primary);
   box-shadow: 0 8px 24px rgba(0, 102, 204, 0.1);
   transform: translateY(-4px);
@@ -162,6 +199,18 @@ a:hover {
   font-size: 0.875rem;
   color: var(--color-text-light);
   margin-bottom: 1rem;
+}
+
+/* Hold the space for the article cards until they load, so the page does not
+   jump. blog-loader.js adds .is-unavailable when there is nothing to show. */
+#blog-articles:empty:not(.is-unavailable) {
+  min-height: 50rem;
+}
+
+@media (min-width: 768px) {
+  #blog-articles:empty:not(.is-unavailable) {
+    min-height: 17rem;
+  }
 }
 
 /* ============================================================================
@@ -200,17 +249,10 @@ a:hover {
   font-weight: 500;
   margin-right: 0.5rem;
   margin-bottom: 0.75rem;
-  transition: all 0.2s ease;
 }
 
 [data-bs-theme="dark"] .chip {
   background-color: rgba(255, 255, 255, 0.05);
-}
-
-.chip:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-  transform: scale(1.05);
 }
 
 /* ============================================================================
@@ -232,6 +274,25 @@ a:hover {
   max-width: 700px;
 }
 
+/* Keep anchored sections and focused links clear of the sticky navbar */
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+/* ============================================================================
+   EXPERIENCE
+   ============================================================================ */
+
+.timeline-item {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.timeline-item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
 /* ============================================================================
    DARK MODE SUPPORT
    ============================================================================ */
@@ -241,6 +302,7 @@ a:hover {
   --bs-body-color: #f0f0f0;
   --bs-border-color: #333;
   --bs-light: #2d2d2d;
+  --bs-secondary-color: rgba(222, 226, 230, 0.8); /* muted text, 4.5:1 on section backgrounds */
 }
 
 [data-bs-theme="dark"] .btn-outline-secondary {

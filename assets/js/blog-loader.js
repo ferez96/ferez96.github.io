@@ -62,8 +62,10 @@ function parseRssFeed(xml) {
       if (typeof he !== 'undefined') {
         text = he.decode(text);
       }
-      // Truncate to 150 chars
-      excerpt = text.substring(0, 150);
+      // Truncate to about 150 chars, at a word boundary
+      excerpt = text.length > 150
+        ? text.substring(0, 150).replace(/\s+\S*$/, '') + '...'
+        : text;
     }
 
     if (title && url) {
@@ -113,11 +115,11 @@ function createArticleCard(article) {
           <h3 class="card-title">${escapeHtml(article.title)}</h3>
           <p class="card-meta">${escapeHtml(article.date)}</p>
           <p class="card-text">
-            ${article.excerpt ? escapeHtml(article.excerpt) + '...' : 'Read more on the blog.'}
+            ${article.excerpt ? escapeHtml(article.excerpt) : 'Read more on the blog.'}
           </p>
         </div>
         <div class="card-footer bg-transparent border-top-0">
-          <a href="${escapeHtml(article.url)}" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+          <a href="${escapeHtml(article.url)}" class="text-decoration-none">
             Read article →
           </a>
         </div>
@@ -192,12 +194,13 @@ async function loadBlogArticles() {
     let articles = await fetchRssFeed();
 
     if (articles.length === 0) {
+      container.classList.add('is-unavailable');
       console.info('No articles loaded from RSS, keeping fallback content');
       return;
     }
 
-    // Limit to 5 articles
-    articles = articles.slice(0, 5);
+    // Limit to 3 articles, one full row on desktop
+    articles = articles.slice(0, 3);
 
     // Generate HTML
     const articlesHtml = articles.map((article) => createArticleCard(article)).join('');
@@ -212,6 +215,7 @@ async function loadBlogArticles() {
 
     console.log('Blog articles loaded successfully');
   } catch (error) {
+    container.classList.add('is-unavailable');
     console.error('Error loading blog articles:', error);
     // Silently fail - keep fallback articles
   }

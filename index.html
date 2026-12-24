@@ -5,9 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="Distributed Systems Engineer. Building scalable infrastructure and resilient systems at scale."
+    content="Senior backend and distributed systems engineer. 7+ years running large-scale systems in production, now building with AI and agent systems."
   />
   <title>Ferez - Distributed Systems Engineer</title>
+  <link rel="canonical" href="https://ferez96.com/" />
+  <meta property="og:title" content="Ferez - Senior Backend &amp; Distributed Systems Engineer" />
+  <meta property="og:description" content="7+ years designing and operating large-scale, high-throughput systems in production." />
+  <meta property="og:url" content="https://ferez96.com/" />
+  <meta property="og:type" content="website" />
+
+  <!-- Set the theme before first paint, so dark mode does not flash white -->
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || 'auto';
+      if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-bs-theme', t);
+    })();
+  </script>
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 
   <!-- Bootstrap 5 CSS -->
@@ -24,11 +38,13 @@
   <link rel="stylesheet" href="/assets/css/main.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <!-- Header Component -->
   <div id="header"></div>
 
   <!-- Main Content -->
-  <main>
+  <main id="main" tabindex="-1">
     <!-- Hero Section -->
     <section class="hero">
       <div class="container-lg">
@@ -36,10 +52,10 @@
           <h1>Senior Backend & Distributed Systems Engineer</h1>
           <p class="lead text-muted mt-3">
             7+ years designing and operating large-scale, high-throughput systems in production.
-            Building reliable, scalable services with end-to-end ownership from architecture to operations.
+            Now combining that experience, engineering foundations and AI tools to create real value.
           </p>
-          <div class="mt-4">
-            <a href="#about" class="btn btn-primary btn-lg me-2">Learn More</a>
+          <div class="mt-4 d-flex flex-wrap justify-content-center gap-2">
+            <a href="#about" class="btn btn-primary btn-lg">Learn More</a>
             <a href="/blog" class="btn btn-outline-secondary btn-lg">Read Articles</a>
           </div>
         </div>
@@ -85,8 +101,13 @@
               I work across product, frontend, AI, and infrastructure teams to drive ambiguous problems into
               well-defined systems, making pragmatic trade-offs between speed, scalability, and reliability.
             </p>
+            <p class="text-muted mb-3">
+              AI now writes a growing share of the code. I see the engineer's place in deciding what to build,
+              <strong>knowing the limits of the risk</strong>, and being able to show that the result is right.
+              That is how I work with AI, and why I build my own agent systems.
+            </p>
             <p class="text-muted">
-              My direction is building <strong>higher-scale distributed systems</strong>. Experience at Axon, TEKO Vietnam,
+              My direction is building <strong>higher-scale distributed systems</strong>, with AI as part of the work. Experience at Axon, TEKO Vietnam,
               and VNG has built a strong foundation for this path.
             </p>
           </div>
@@ -102,7 +123,7 @@
         </div>
 
         <div class="row g-4 mb-5">
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6">
             <h3 class="h5 mb-2">
               <i class="bi bi-diagram-3-fill text-primary me-2"></i>Distributed Systems Design
             </h3>
@@ -113,7 +134,7 @@
             </p>
           </div>
 
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6">
             <h3 class="h5 mb-2">
               <i class="bi bi-lightning-charge-fill text-primary me-2"></i>High-Throughput Systems
             </h3>
@@ -123,13 +144,24 @@
             </p>
           </div>
 
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6">
             <h3 class="h5 mb-2">
               <i class="bi bi-graph-up-arrow text-primary me-2"></i>Production Excellence
             </h3>
             <p class="text-muted">
               Obsessive about observability because systems fail in ways you don't predict.
               Operational maturity built from being on-call, not just building the thing.
+            </p>
+          </div>
+
+          <div class="col-md-6">
+            <h3 class="h5 mb-2">
+              <i class="bi bi-robot text-primary me-2"></i>AI Automation & Agent Systems
+            </h3>
+            <p class="text-muted">
+              Automating work with AI and building agent systems that can be verified:
+              answers that cite their sources, guardrails enforced by code, and checks that
+              catch failures before I rely on the result.
             </p>
           </div>
         </div>
@@ -186,6 +218,85 @@
             <span class="chip">DevOps</span>
             <span class="chip">Infrastructure</span>
             <span class="chip">Observability</span>
+            <span class="chip">AI Agents</span>
+            <span class="chip">AI Automation</span>
+            <span class="chip">Java</span>
+            <span class="chip">C++</span>
+            <span class="chip">MySQL</span>
+            <span class="chip">Cassandra</span>
+            <span class="chip">Redis</span>
+            <span class="chip">RabbitMQ</span>
+            <span class="chip">Terraform</span>
+            <span class="chip">ArgoCD</span>
+            <span class="chip">Prometheus</span>
+            <span class="chip">Grafana</span>
+            <span class="chip">OpenTelemetry</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="py-5" id="experience">
+      <div class="container-lg">
+        <div class="section-header">
+          <h2>Experience</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="row timeline-item">
+            <p class="col-lg-3 card-meta mb-1">Mar 2022 – Dec 2025</p>
+            <div class="col-lg-9">
+              <h3 class="h5 mb-1">Axon</h3>
+              <p class="mb-2">Software Engineer II, Go</p>
+              <p class="text-muted mb-2">
+                6+ microservices across 10 production environments, on a platform serving 18,000+ law enforcement agencies.
+              </p>
+              <ul class="text-muted mb-0">
+                <li>Owned the Marker Management Service, from its extraction out of the monolith to documentation and handoff.</li>
+                <li>Co-led the design of Face Re-Identification, part of Axon's Top 5 Giant Leaps 2024.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="row timeline-item">
+            <p class="col-lg-3 card-meta mb-1">Sep 2019 – Jan 2022</p>
+            <div class="col-lg-9">
+              <h3 class="h5 mb-1">TEKO Vietnam</h3>
+              <p class="mb-2">Backend Engineer, Go and Python</p>
+              <p class="text-muted mb-0">
+                Billing and finance management services: invoice calculation for millions of orders, financial transaction processing and finance document management.
+              </p>
+            </div>
+          </div>
+          <div class="row timeline-item">
+            <p class="col-lg-3 card-meta mb-1">Dec 2020 – May 2021</p>
+            <div class="col-lg-9">
+              <h3 class="h5 mb-1">Yedda.AI</h3>
+              <p class="mb-2">Software Engineer</p>
+              <p class="text-muted mb-0">
+                Marketplace backend and data models.
+              </p>
+            </div>
+          </div>
+          <div class="row timeline-item">
+            <p class="col-lg-3 card-meta mb-1">Jan 2018 – May 2019</p>
+            <div class="col-lg-9">
+              <h3 class="h5 mb-1">VNG (Zalo)</h3>
+              <p class="mb-2">Intern to Associate Software Developer, Java and C++</p>
+              <p class="text-muted mb-0">
+                Internal JVM profiling library for APM and dashboard visualization.
+              </p>
+            </div>
+          </div>
+          <div class="row timeline-item">
+            <p class="col-lg-3 card-meta mb-1">2014 – 2020</p>
+            <div class="col-lg-9">
+              <h3 class="h5 mb-1">Ho Chi Minh City University of Technology</h3>
+              <p class="mb-2">B.Sc. Computer Science</p>
+              <p class="text-muted mb-0">
+                Vietnam Informatics Olympiad 2017, First Prize. ACM-ICPC 2016, Vietnam National rank 19. Founder of the Bach Khoa Algorithms Club.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -203,12 +314,12 @@
           <div class="col-md-6 col-lg-4">
             <div class="card h-100">
               <div class="card-body">
-                <h3 class="card-title">Cutting Weeks of Coordination Down to Days</h3>
+                <h3 class="card-title">Cutting Weeks of Coordination Down to Hours</h3>
                 <p class="card-meta">Monolith to Microservice Migration</p>
                 <p class="card-text">
                   Led extraction of a core domain from a monolith into a dedicated microservice.
                   Established single ownership of the data model, eliminating cross-team coordination
-                  and cutting operational work from <strong>weeks to days</strong>. Delivered a clean,
+                  and cutting operational work from <strong>2 weeks to hours</strong>. Delivered a clean,
                   authoritative API that both frontend and downstream services can reliably build on.
                 </p>
               </div>
@@ -248,6 +359,115 @@
       </div>
     </section>
 
+    <!-- AI Products -->
+    <section class="py-5" id="ai">
+      <div class="container-lg">
+        <div class="section-header">
+          <h2>AI Products I Built for Myself</h2>
+          <p>Tools for my own work, built to be checked and not just trusted</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <article class="card h-100">
+              <div class="card-body">
+                <h3 class="card-title">Agent harness</h3>
+                <p class="card-meta">Claude Code, Python, Go</p>
+                <p class="card-text">
+                  The system my coding agents run in: a crew of review agents, guardrails enforced by code instead of prompts, health checks that catch silent failures, and a Telegram bridge. Backed by 500+ tests.
+                </p>
+              </div>
+              <div class="card-footer bg-transparent border-top-0 card-meta mb-0">Private repository</div>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="card h-100">
+              <div class="card-body">
+                <h3 class="card-title">jarvis-agent</h3>
+                <p class="card-meta">Python, Chroma, MCP</p>
+                <p class="card-text">
+                  Retrieval over my own notes in Vietnamese and English. Indexing runs locally, access is read-only, and coding agents query it through MCP.
+                </p>
+              </div>
+              <div class="card-footer bg-transparent border-top-0 card-meta mb-0">Private repository</div>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="card h-100">
+              <div class="card-body">
+                <h3 class="card-title">repo-inspector</h3>
+                <p class="card-meta">Python</p>
+                <p class="card-text">
+                  A code knowledge base where every claim cites its evidence in the source, so an answer can be checked instead of trusted.
+                </p>
+              </div>
+              <div class="card-footer bg-transparent border-top-0 card-meta mb-0">Private repository</div>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="card h-100">
+              <div class="card-body">
+                <h3 class="card-title">career-path</h3>
+                <p class="card-meta">Claude plugin</p>
+                <p class="card-text">
+                  Five skills for running a software engineering job search from your own notes: profile, tailored CVs, application pipeline and company research.
+                </p>
+              </div>
+              <div class="card-footer bg-transparent border-top-0">
+                <a href="https://github.com/ferez96/career-path-2026" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+                  View on GitHub
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="py-5" id="projects">
+      <div class="container-lg">
+        <div class="section-header">
+          <h2>Other Projects</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <article class="card h-100">
+              <div class="card-body">
+                <h3 class="card-title">Progames</h3>
+                <p class="card-meta">Go, SQLite, Docker, HTMX</p>
+                <p class="card-text">
+                  Players submit Go bots that compete at Caro (Gomoku). The system compiles them, runs them in isolated containers and replays each match move by move.
+                </p>
+              </div>
+              <div class="card-footer bg-transparent border-top-0">
+                <a href="https://github.com/ferez96/progames" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+                  View on GitHub
+                </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="card h-100">
+              <div class="card-body">
+                <h3 class="card-title">Road2BlackRed</h3>
+                <p class="card-meta">C++, Go, Python</p>
+                <p class="card-text">
+                  Competitive programming archive since 2017: Codeforces, CodeChef, Google Code Jam, LeetCode.
+                </p>
+              </div>
+              <div class="card-footer bg-transparent border-top-0">
+                <a href="https://github.com/ferez96/road2blackred" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+                  View on GitHub
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- CTA Section -->
     <section class="py-5 text-center bg-body-secondary">
       <div class="container-lg">
@@ -257,8 +477,8 @@
           If you're working on similar challenges like large-scale systems, distributed architecture, event-driven design,
           I'd be happy to connect.
         </p>
-        <div>
-          <a href="mailto:minh9a4@gmail.com" class="btn btn-primary btn-lg me-2">Get in Touch</a>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <a href="mailto:minh9a4@gmail.com" class="btn btn-primary btn-lg">Get in Touch</a>
           <a href="https://github.com/ferez96" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-lg">
             <i class="bi bi-github me-2"></i>GitHub
           </a>
