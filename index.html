@@ -8,6 +8,20 @@
     content="Distributed Systems Engineer. Building scalable infrastructure and resilient systems at scale."
   />
   <title>Ferez - Distributed Systems Engineer</title>
+  <link rel="canonical" href="https://ferez96.com/" />
+  <meta property="og:title" content="Ferez - Senior Backend &amp; Distributed Systems Engineer" />
+  <meta property="og:description" content="7+ years designing and operating large-scale, high-throughput systems in production." />
+  <meta property="og:url" content="https://ferez96.com/" />
+  <meta property="og:type" content="website" />
+
+  <!-- Set the theme before first paint, so dark mode does not flash white -->
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || 'auto';
+      if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-bs-theme', t);
+    })();
+  </script>
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 
   <!-- Bootstrap 5 CSS -->
@@ -38,8 +52,8 @@
             7+ years designing and operating large-scale, high-throughput systems in production.
             Building reliable, scalable services with end-to-end ownership from architecture to operations.
           </p>
-          <div class="mt-4">
-            <a href="#about" class="btn btn-primary btn-lg me-2">Learn More</a>
+          <div class="mt-4 d-flex flex-wrap justify-content-center gap-2">
+            <a href="#about" class="btn btn-primary btn-lg">Learn More</a>
             <a href="/blog" class="btn btn-outline-secondary btn-lg">Read Articles</a>
           </div>
         </div>
@@ -186,6 +200,83 @@
             <span class="chip">DevOps</span>
             <span class="chip">Infrastructure</span>
             <span class="chip">Observability</span>
+            <span class="chip">Java</span>
+            <span class="chip">C++</span>
+            <span class="chip">MySQL</span>
+            <span class="chip">Cassandra</span>
+            <span class="chip">Redis</span>
+            <span class="chip">RabbitMQ</span>
+            <span class="chip">Terraform</span>
+            <span class="chip">ArgoCD</span>
+            <span class="chip">Prometheus</span>
+            <span class="chip">Grafana</span>
+            <span class="chip">OpenTelemetry</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="py-5" id="experience">
+      <div class="container-lg">
+        <div class="section-header">
+          <h2>Experience</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="row timeline-item">
+            <p class="col-lg-3 card-meta mb-1">Mar 2022 – Dec 2025</p>
+            <div class="col-lg-9">
+              <h3 class="h5 mb-1">Axon</h3>
+              <p class="mb-2">Software Engineer II, Go</p>
+              <p class="text-muted mb-2">
+                6+ microservices across 10 production environments, on a platform serving 18,000+ law enforcement agencies.
+              </p>
+              <ul class="text-muted mb-0">
+                <li>Owned the Marker Management Service, from its extraction out of the monolith to documentation and handoff.</li>
+                <li>Co-led the design of Face Re-Identification, part of Axon's Top 5 Giant Leaps 2024.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="row timeline-item">
+            <p class="col-lg-3 card-meta mb-1">Sep 2019 – Jan 2022</p>
+            <div class="col-lg-9">
+              <h3 class="h5 mb-1">TEKO Vietnam</h3>
+              <p class="mb-2">Backend Engineer, Go and Python</p>
+              <p class="text-muted mb-0">
+                Billing and finance management services: invoice calculation for millions of orders, financial transaction processing and finance document management.
+              </p>
+            </div>
+          </div>
+          <div class="row timeline-item">
+            <p class="col-lg-3 card-meta mb-1">Dec 2020 – May 2021</p>
+            <div class="col-lg-9">
+              <h3 class="h5 mb-1">Yedda.AI</h3>
+              <p class="mb-2">Software Engineer</p>
+              <p class="text-muted mb-0">
+                Marketplace backend and data models.
+              </p>
+            </div>
+          </div>
+          <div class="row timeline-item">
+            <p class="col-lg-3 card-meta mb-1">Jan 2018 – May 2019</p>
+            <div class="col-lg-9">
+              <h3 class="h5 mb-1">VNG (Zalo)</h3>
+              <p class="mb-2">Intern to Associate Software Developer, Java and C++</p>
+              <p class="text-muted mb-0">
+                Internal JVM profiling library for APM and dashboard visualization.
+              </p>
+            </div>
+          </div>
+          <div class="row timeline-item">
+            <p class="col-lg-3 card-meta mb-1">2014 – 2020</p>
+            <div class="col-lg-9">
+              <h3 class="h5 mb-1">Ho Chi Minh City University of Technology</h3>
+              <p class="mb-2">B.Sc. Computer Science</p>
+              <p class="text-muted mb-0">
+                Vietnam Informatics Olympiad 2017, First Prize. ACM-ICPC 2016, Vietnam National rank 19. Founder of the Bach Khoa Algorithms Club.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -248,6 +339,66 @@
       </div>
     </section>
 
+    <!-- Projects -->
+    <section class="py-5" id="projects">
+      <div class="container-lg">
+        <div class="section-header">
+          <h2>Projects</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <article class="card h-100">
+              <div class="card-body">
+                <h3 class="card-title">Progames</h3>
+                <p class="card-meta">Go, SQLite, Docker, HTMX</p>
+                <p class="card-text">
+                  Players submit Go bots that compete at Caro (Gomoku). The system compiles them, runs them in isolated containers and replays each match move by move.
+                </p>
+              </div>
+              <div class="card-footer bg-transparent border-top-0">
+                <a href="https://github.com/ferez96/progames" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+                  View on GitHub →
+                </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="card h-100">
+              <div class="card-body">
+                <h3 class="card-title">career-path</h3>
+                <p class="card-meta">Claude plugin</p>
+                <p class="card-text">
+                  Five skills for running a software engineering job search from your own notes: profile, tailored CVs, application pipeline and company research.
+                </p>
+              </div>
+              <div class="card-footer bg-transparent border-top-0">
+                <a href="https://github.com/ferez96/career-path-2026" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+                  View on GitHub →
+                </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="card h-100">
+              <div class="card-body">
+                <h3 class="card-title">Road2BlackRed</h3>
+                <p class="card-meta">C++, Go, Python</p>
+                <p class="card-text">
+                  Competitive programming archive since 2017: Codeforces, CodeChef, Google Code Jam, LeetCode.
+                </p>
+              </div>
+              <div class="card-footer bg-transparent border-top-0">
+                <a href="https://github.com/ferez96/road2blackred" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+                  View on GitHub →
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- CTA Section -->
     <section class="py-5 text-center bg-body-secondary">
       <div class="container-lg">
@@ -257,8 +408,8 @@
           If you're working on similar challenges like large-scale systems, distributed architecture, event-driven design,
           I'd be happy to connect.
         </p>
-        <div>
-          <a href="mailto:minh9a4@gmail.com" class="btn btn-primary btn-lg me-2">Get in Touch</a>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <a href="mailto:minh9a4@gmail.com" class="btn btn-primary btn-lg">Get in Touch</a>
           <a href="https://github.com/ferez96" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-lg">
             <i class="bi bi-github me-2"></i>GitHub
           </a>

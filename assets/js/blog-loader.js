@@ -62,8 +62,10 @@ function parseRssFeed(xml) {
       if (typeof he !== 'undefined') {
         text = he.decode(text);
       }
-      // Truncate to 150 chars
-      excerpt = text.substring(0, 150);
+      // Truncate to about 150 chars, at a word boundary
+      excerpt = text.length > 150
+        ? text.substring(0, 150).replace(/\s+\S*$/, '') + '...'
+        : text;
     }
 
     if (title && url) {
@@ -113,7 +115,7 @@ function createArticleCard(article) {
           <h3 class="card-title">${escapeHtml(article.title)}</h3>
           <p class="card-meta">${escapeHtml(article.date)}</p>
           <p class="card-text">
-            ${article.excerpt ? escapeHtml(article.excerpt) + '...' : 'Read more on the blog.'}
+            ${article.excerpt ? escapeHtml(article.excerpt) : 'Read more on the blog.'}
           </p>
         </div>
         <div class="card-footer bg-transparent border-top-0">
@@ -196,8 +198,8 @@ async function loadBlogArticles() {
       return;
     }
 
-    // Limit to 5 articles
-    articles = articles.slice(0, 5);
+    // Limit to 3 articles, one full row on desktop
+    articles = articles.slice(0, 3);
 
     // Generate HTML
     const articlesHtml = articles.map((article) => createArticleCard(article)).join('');

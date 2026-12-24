@@ -42,6 +42,8 @@
    * Initialize animations on scroll
    */
   function initScrollAnimations() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
