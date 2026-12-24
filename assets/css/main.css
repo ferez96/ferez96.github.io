@@ -53,6 +53,16 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Marks links that leave ferez96.com. The text after "/" is for screen readers. */
+a[href^="http"]:not([href^="https://ferez96.com"])::after {
+  content: "\f1c5";
+  content: "\f1c5" / " (external site)";
+  margin-left: 0.35em;
+  font-family: "bootstrap-icons";
+  font-size: 0.75em;
+  opacity: 0.75;
+}
+
 .btn {
   font-weight: 500;
   transition: all 0.2s ease;
