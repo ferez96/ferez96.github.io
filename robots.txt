@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://ferez96.com/sitemap.xml
+Sitemap: https://ferez96.com/portfolio/sitemap.xml
 Sitemap: https://ferez96.com/blog/sitemap.xml
