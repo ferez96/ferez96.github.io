@@ -5,14 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="Senior backend and distributed systems engineer. 7+ years running large-scale systems in production, now building with AI and agent systems."
+    content="Dương Thái Minh (Ferez), senior backend and distributed systems engineer (Go) in Ho Chi Minh City. 7+ years, including services on Axon's platform for 18,000+ law enforcement agencies. Builds AI agent systems. Open to new roles."
   />
-  <title>Ferez - Distributed Systems Engineer</title>
+  <title>Dương Thái Minh (Ferez) - Senior Backend &amp; Distributed Systems Engineer</title>
   <link rel="canonical" href="https://ferez96.com/" />
-  <meta property="og:title" content="Ferez - Senior Backend &amp; Distributed Systems Engineer" />
+  <meta property="og:title" content="Dương Thái Minh (Ferez) - Senior Backend &amp; Distributed Systems Engineer" />
   <meta property="og:description" content="7+ years designing and operating large-scale, high-throughput systems in production." />
   <meta property="og:url" content="https://ferez96.com/" />
   <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Dương Thái Minh",
+    "alternateName": ["Duong Thai Minh", "Ferez"],
+    "url": "https://ferez96.com/",
+    "jobTitle": "Senior Backend & Distributed Systems Engineer",
+    "address": { "@type": "PostalAddress", "addressLocality": "Ho Chi Minh City", "addressCountry": "VN" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Ho Chi Minh City University of Technology" },
+    "knowsAbout": ["Go", "Python", "Distributed systems", "Microservices", "Kubernetes", "Kafka", "PostgreSQL", "AI agent systems", "MCP"],
+    "sameAs": ["https://github.com/ferez96", "https://www.linkedin.com/in/ferez96"]
+  }
+  </script>
 
   <!-- Set the theme before first paint, so dark mode does not flash white -->
   <script>
@@ -49,32 +63,18 @@
     <section class="hero">
       <div class="container-lg">
         <div class="text-center">
+          <p class="fw-semibold mb-2">Dương Thái Minh (Ferez)</p>
           <h1>Senior Backend & Distributed Systems Engineer</h1>
           <p class="lead text-muted mt-3">
-            7+ years designing and operating large-scale, high-throughput systems in production.
+            7+ years of backend work in Go and Python. At Axon I worked on the services behind evidence markers and AI video
+            redaction, across 10 production environments, on a platform serving <strong>18,000+ law enforcement agencies</strong>.
             Now combining that experience, engineering foundations and AI tools to create real value.
           </p>
+          <p class="text-muted mb-0">Open to new roles: remote, or in Ho Chi Minh City. Open to relocation.</p>
           <div class="mt-4 d-flex flex-wrap justify-content-center gap-2">
-            <a href="#about" class="btn btn-primary btn-lg">Learn More</a>
+            <a href="#experience" class="btn btn-primary btn-lg">See My Experience</a>
             <a href="/blog" class="btn btn-outline-secondary btn-lg">Read Articles</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Latest Writing -->
-    <section class="py-5 bg-body-secondary">
-      <div class="container-lg">
-        <div class="section-header">
-          <h2>Latest Writing</h2>
-          <p>
-            Thoughts on systems design, architecture decisions, and engineering culture
-          </p>
-        </div>
-
-        <div class="row g-4" id="blog-articles"></div>
-        <div class="text-center mt-4">
-          <a href="/blog" class="btn btn-secondary">View All Articles</a>
         </div>
       </div>
     </section>
@@ -107,7 +107,7 @@
               That is how I work with AI, and why I build my own agent systems.
             </p>
             <p class="text-muted">
-              My direction is building <strong>higher-scale distributed systems</strong>, with AI as part of the work. Experience at Axon, TEKO Vietnam,
+              My direction is building <strong>higher-scale distributed systems</strong>, with AI as part of the work. Experience at Axon, GHN, TEKO Vietnam
               and VNG has built a strong foundation for this path.
             </p>
           </div>
@@ -223,6 +223,7 @@
             <span class="chip">Java</span>
             <span class="chip">C++</span>
             <span class="chip">MySQL</span>
+            <span class="chip">PostgreSQL</span>
             <span class="chip">Cassandra</span>
             <span class="chip">Redis</span>
             <span class="chip">RabbitMQ</span>
@@ -245,17 +246,33 @@
 
         <div class="timeline">
           <div class="row timeline-item">
+            <p class="col-lg-3 card-meta mb-1">Jul 2026 – Oct 2026</p>
+            <div class="col-lg-9">
+              <h3 class="h5 mb-1">GHN (Giao Hàng Nhanh)</h3>
+              <p class="mb-2">Senior Staff Engineer, Go</p>
+              <p class="text-muted mb-2">
+                Payroll and compensation systems, HR &amp; Workforce team.
+              </p>
+              <ul class="text-muted mb-0">
+                <li>Sole engineer on a commission policy simulator, from design through testing. Built to show the payroll effect of a policy change before it runs, instead of working it out in Excel. Go, PostgreSQL, gRPC and OpenTelemetry, with a React and TypeScript frontend.</li>
+                <li>Designed it with a deterministic mode from the start, so the calculation runs without an LLM and is built never to return a silently wrong number.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="row timeline-item">
             <p class="col-lg-3 card-meta mb-1">Mar 2022 – Dec 2025</p>
             <div class="col-lg-9">
               <h3 class="h5 mb-1">Axon</h3>
               <p class="mb-2">Software Engineer II, Go</p>
               <p class="text-muted mb-2">
-                6+ microservices across 10 production environments, on a platform serving 18,000+ law enforcement agencies.
+                Backend services for evidence markers, AI video redaction and video rendering, across 10 production environments, on a platform serving 18,000+ law enforcement agencies.
               </p>
               <ul class="text-muted mb-0">
-                <li>Owned the Marker Management Service, from its extraction out of the monolith to documentation and handoff.</li>
-                <li>Co-led the design of Face Re-Identification, part of Axon's Top 5 Giant Leaps 2024.</li>
+                <li>Owned the Marker Management Service, from its extraction out of the monolith to documentation and handoff. Found that one screen hid two separate domains, and consolidated only the one where five services wrote to the same data. Migrated with zero downtime.</li>
+                <li>Co-led the design of Face Re-Identification: identity clustering across up to 12 hours of video evidence, part of Axon's Top 5 Giant Leaps 2024.</li>
+                <li>Worked with a senior engineer on a latency incident caused by CPU starvation among 140 video render pods. After the requests and limits were re-tuned, the CPU floor per pod under contention went from about 4.5 to 10 cores.</li>
               </ul>
+              <p class="card-meta mt-2 mb-0">Kubernetes, Azure SQL, Cassandra, Redis, Kafka, ActiveMQ, Terraform, ArgoCD, Prometheus, Grafana, OpenTelemetry, Splunk</p>
             </div>
           </div>
           <div class="row timeline-item">
@@ -314,13 +331,13 @@
           <div class="col-md-6 col-lg-4">
             <div class="card h-100">
               <div class="card-body">
-                <h3 class="card-title">Cutting Weeks of Coordination Down to Hours</h3>
+                <h3 class="card-title">Giving a Shared Domain One Owner</h3>
                 <p class="card-meta">Monolith to Microservice Migration</p>
                 <p class="card-text">
-                  Led extraction of a core domain from a monolith into a dedicated microservice.
-                  Established single ownership of the data model, eliminating cross-team coordination
-                  and cutting operational work from <strong>2 weeks to hours</strong>. Delivered a clean,
-                  authoritative API that both frontend and downstream services can reliably build on.
+                  Five services wrote to the same data and nobody owned it. I led its extraction from the monolith
+                  into one microservice, with a single source of truth and zero downtime. A full unification
+                  was cleaner on paper but riskier, so I consolidated only the part that was causing the pain
+                  and kept one API for the frontend.
                 </p>
               </div>
             </div>
@@ -332,8 +349,8 @@
                 <h3 class="card-title">Evolving an AI Pipeline Under Real Constraints</h3>
                 <p class="card-meta">Backend AI Integration Workflows</p>
                 <p class="card-text">
-                  Led design and implementation of new AI capabilities, including face re-identification
-                  in long-form video, adapted into an existing production pipeline. The core challenge
+                  Co-led the design of face re-identification in long-form video and built backend
+                  components for it, adapted into an existing production pipeline. The core challenge
                   was navigating complexity vs. latency trade-offs within a system that was already live,
                   while aligning with product timelines to deliver without compromise.
                 </p>
@@ -374,7 +391,7 @@
                 <h3 class="card-title">Agent harness</h3>
                 <p class="card-meta">Claude Code, Python, Go</p>
                 <p class="card-text">
-                  The system my coding agents run in: a crew of review agents, guardrails enforced by code instead of prompts, health checks that catch silent failures, and a Telegram bridge. Backed by 500+ tests.
+                  The system my coding agents run in: a crew of review agents, guardrails enforced by code instead of prompts, health checks that catch silent failures, and a Telegram bridge.
                 </p>
               </div>
               <div class="card-footer bg-transparent border-top-0 card-meta mb-0">Private repository</div>
@@ -438,7 +455,7 @@
                 <h3 class="card-title">Progames</h3>
                 <p class="card-meta">Go, SQLite, Docker, HTMX</p>
                 <p class="card-text">
-                  Players submit Go bots that compete at Caro (Gomoku). The system compiles them, runs them in isolated containers and replays each match move by move.
+                  Players submit Go bots that compete at Caro (Gomoku). The system compiles and runs them in containers with no network access, then replays each match move by move. Architecture decisions, CI and security checks are public.
                 </p>
               </div>
               <div class="card-footer bg-transparent border-top-0">
@@ -468,17 +485,35 @@
       </div>
     </section>
 
+    <!-- Latest Writing -->
+    <section class="py-5">
+      <div class="container-lg">
+        <div class="section-header">
+          <h2>Latest Writing</h2>
+          <p>
+            Notes on AI, engineering work and what I learn from building things
+          </p>
+        </div>
+
+        <div class="row g-4" id="blog-articles"></div>
+        <div class="text-center mt-4">
+          <a href="/blog" class="btn btn-secondary">View All Articles</a>
+        </div>
+      </div>
+    </section>
+
     <!-- CTA Section -->
     <section class="py-5 text-center bg-body-secondary">
       <div class="container-lg">
         <h2 class="mb-4">Let's Connect</h2>
         <p class="lead text-muted mb-4">
-          Currently exploring <strong>Senior Software Engineer roles in Ho Chi Minh City</strong>.
+          Open to <strong>senior backend and distributed systems roles</strong>: remote, or in Ho Chi Minh City. Open to relocation.
           If you're working on similar challenges like large-scale systems, distributed architecture, event-driven design,
           I'd be happy to connect.
         </p>
         <div class="d-flex flex-wrap justify-content-center gap-2">
           <a href="mailto:minh9a4@gmail.com" class="btn btn-primary btn-lg">Get in Touch</a>
+          <a href="/portfolio/about/" class="btn btn-outline-secondary btn-lg">Full Experience</a>
           <a href="https://github.com/ferez96" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-lg">
             <i class="bi bi-github me-2"></i>GitHub
           </a>
