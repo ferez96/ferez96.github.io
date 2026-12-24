@@ -37,3 +37,5 @@ Plain HTML/CSS/JS site with no build tooling, no frameworks, no package manager.
 | `index.html` | `/` (homepage) |
 
 **CSS:** `assets/css/main.css` is the single stylesheet. Bootstrap 5 (CDN) plus Bootstrap Icons (CDN) provide the base. Custom classes: `.hero`, `.section-header`, `.card-meta`, `.chip`, `.timeline-item`, `.badge-primary`, `.badge-secondary`.
+
+**Caching:** Cloudflare lets browsers keep CSS and JS for 4 hours, but HTML for only 10 minutes. When you change a file in `assets/`, bump its `?v=` in `index.html`, or returning visitors get the new page with the old styles.

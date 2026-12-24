@@ -29,7 +29,8 @@
    * Handle smooth scrolling for anchor links
    */
   function handleSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    // The skip link keeps the browser's own jump, which also moves the focus
+    document.querySelectorAll('a[href^="#"]:not(.skip-link)').forEach((anchor) => {
       anchor.addEventListener('click', function (e) {
         const href = this.getAttribute('href');
         const target = document.querySelector(href);
