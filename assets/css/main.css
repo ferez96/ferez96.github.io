@@ -37,6 +37,33 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* One width for every section, header and footer. In rem, so lines keep the same
+   number of characters when the text is larger. */
+.container-lg {
+  max-width: 71.25rem;
+}
+
+@media (min-width: 1920px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+/* No single word left alone on the last line of centred text */
+.text-center {
+  text-wrap: balance;
+}
+
+/* balance stops after a few lines, and this one is longer on phones */
+.hero .lead {
+  text-wrap: pretty;
+}
+
+section.text-center .lead {
+  max-width: 41rem;
+  margin-inline: auto;
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   color: var(--color-text);
@@ -122,6 +149,13 @@ main:focus {
   border-bottom: 1px solid var(--color-border);
 }
 
+/* The icon has to fill its button, or it sits above the middle of the row */
+#themeToggle,
+#themeToggle .bi,
+#themeToggle .bi::before {
+  display: block;
+}
+
 .navbar-brand {
   font-size: 1.5rem;
   color: var(--color-text) !important;
@@ -154,7 +188,9 @@ main:focus {
 .hero h1 {
   font-size: clamp(2rem, 5vw, 4rem);
   font-weight: 700;
+  line-height: 1.2;
   margin-bottom: 1rem;
+  padding-bottom: 0.1em; /* the gradient ends at the box, and would cut off g, p and y */
   background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -164,7 +200,7 @@ main:focus {
 .hero p {
   font-size: 1.25rem;
   color: var(--color-text-light);
-  max-width: 600px;
+  max-width: 37.5rem;
   margin: 0 auto 2rem;
   line-height: 1.6;
 }
@@ -291,6 +327,21 @@ html {
 .timeline-item:first-child {
   border-top: 0;
   padding-top: 0;
+}
+
+/* Lines of at most about 90 characters */
+.about-text .lead {
+  max-width: 45rem;
+}
+
+.timeline-item :is(p, li),
+.row > .col-md-6 > p,
+#ai .card-text {
+  max-width: 38rem;
+}
+
+.timeline-item .card-meta {
+  max-width: 35rem;
 }
 
 /* ============================================================================
