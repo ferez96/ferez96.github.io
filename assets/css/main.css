@@ -2,28 +2,70 @@
    CUSTOM DESIGN SYSTEM & OVERRIDES
    ============================================================================ */
 
+/* Palette: Aqua Splash #96cbd4 and Healing Green #b7e0d9, on pale stone. Both are too
+   light for text on a light page (1.6:1), so there they fill surfaces, and text and
+   links use the deep teal of the same glass. On dark surfaces they are the text colours.
+   A section can set data-bs-theme itself to keep one look in both modes. */
 :root {
-  --color-primary: #0066cc;
-  --color-accent: #ff6b35;
-  --color-text: #1a1a1a;
-  --color-text-light: #666;
-  --color-border: #e0e0e0;
-  --bs-primary: #0066cc;
-  --bs-secondary: #6c757d;
-  --bs-success: #198754;
-  --bs-danger: #dc3545;
-  --bs-warning: #ffc107;
-  --bs-info: #0dcaf0;
-  --bs-light: #f8f9fa;
-  --bs-dark: #212529;
+  --aqua: #96cbd4;
+  --green: #b7e0d9;
+}
+
+:root,
+[data-bs-theme="light"] {
+  --color-primary: #14595f;
+  --color-primary-hover: #0e4247;
+  --color-on-primary: #fff;
+  --color-accent: #2c7a8c;
+  --color-text: #12292c;
+  --color-text-light: #4a6265;
+  --color-border: #d3dcda;
+  --color-surface: #fff;
+  --color-chip: #e3f2ef;
+  --color-band: var(--green);
+  --color-glow: rgba(20, 89, 95, 0.16);
+  --bs-primary: #14595f;
+  --bs-primary-rgb: 20, 89, 95;
+  --bs-body-bg: #f7f6f4;
+  --bs-body-bg-rgb: 247, 246, 244;
+  --bs-body-color: #12292c;
+  --bs-border-color: #d3dcda;
+  --bs-secondary-color: #4a6265;
 }
 
 [data-bs-theme="dark"] {
-  --color-primary: #4d9fff;
-  --color-text: #f0f0f0;
-  --color-text-light: #b0b0b0;
-  --color-border: #333;
+  --color-primary: #b7e0d9;
+  --color-primary-hover: #d3eee9;
+  --color-on-primary: #0c1b1e;
+  --color-accent: #96cbd4;
+  --color-text: #e9f4f2;
+  --color-text-light: #a5c2c1;
+  --color-border: #28474b;
+  --color-surface: #11272a;
+  --color-chip: #15363a;
+  --color-band: #15363a;
+  --color-glow: rgba(150, 203, 212, 0.14);
+  --bs-primary: #b7e0d9;
+  --bs-primary-rgb: 183, 224, 217;
+  --bs-body-bg: #0c1b1e;
+  --bs-body-bg-rgb: 12, 27, 30;
+  --bs-body-color: #e9f4f2;
+  --bs-border-color: #28474b;
+  --bs-secondary-color: #a5c2c1;
   color-scheme: dark;
+}
+
+/* Full-width colour band. Muted text is darker on it, to stay above 4.5:1. */
+.band {
+  --bs-secondary-color: #3a5356;
+  --color-text-light: #3a5356;
+  color: var(--color-text);
+  background-color: var(--color-band);
+}
+
+[data-bs-theme="dark"] .band:not([data-bs-theme]) {
+  --bs-secondary-color: #a5c2c1;
+  --color-text-light: #a5c2c1;
 }
 
 /* ============================================================================
@@ -54,9 +96,16 @@ body {
   text-wrap: balance;
 }
 
+/* The default, 300, is hard to read in a muted colour */
+.lead {
+  font-weight: 400;
+}
+
 /* balance stops after a few lines, and this one is longer on phones */
-.hero .lead {
-  text-wrap: pretty;
+@media (max-width: 559.98px) {
+  .hero .lead {
+    text-wrap: pretty;
+  }
 }
 
 section.text-center .lead {
@@ -81,7 +130,7 @@ a:hover {
 }
 
 /* Marks links that leave ferez96.com. The text after "/" is for screen readers. */
-a[href^="http"]:not([href^="https://ferez96.com"])::after {
+a[href^="http"]:not([href^="https://ferez96.com"], [href^="http://ferez96.com"])::after {
   content: "\f1c5";
   content: "\f1c5" / " (external site)";
   margin-left: 0.35em;
@@ -97,16 +146,38 @@ a[href^="http"]:not([href^="https://ferez96.com"])::after {
 
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.2);
+  box-shadow: 0 4px 12px var(--color-glow);
+}
+
+:is(a, button):focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.btn-primary {
+  --bs-btn-color: var(--color-on-primary);
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-on-primary);
+  --bs-btn-hover-bg: var(--color-primary-hover);
+  --bs-btn-hover-border-color: var(--color-primary-hover);
+  --bs-btn-active-color: var(--color-on-primary);
+  --bs-btn-active-bg: var(--color-primary-hover);
+  --bs-btn-active-border-color: var(--color-primary-hover);
 }
 
 .btn-outline-secondary {
   color: var(--color-text);
+  border-color: var(--color-primary);
+}
+
+/* Small enough to read as an icon, so no strong frame */
+#themeToggle {
   border-color: var(--color-border);
 }
 
 .btn-outline-secondary:hover {
-  background-color: var(--bs-light);
+  background-color: var(--color-chip);
   border-color: var(--color-primary);
   color: var(--color-primary);
   box-shadow: none;
@@ -177,12 +248,52 @@ main:focus {
    ============================================================================ */
 
 .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: 6rem 0;
   text-align: center;
   min-height: 60vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+/* Ribbed glass on the right, and the light it throws across the stone */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero::before {
+  inset: 0;
+  background: repeating-linear-gradient(112deg, transparent 0 3.5rem, var(--aqua) 5.5rem, var(--green) 6.5rem, transparent 8rem 11rem);
+  -webkit-mask: linear-gradient(285deg, #000 5%, transparent 60%), linear-gradient(#000 60%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(285deg, #000 5%, transparent 60%) intersect, linear-gradient(#000 60%, transparent);
+  opacity: 0.38;
+}
+
+.hero::after {
+  top: 0;
+  right: 0;
+  width: min(15vw, calc(50vw - 30rem)); /* stays clear of the headline */
+  height: 86%;
+  background:
+    linear-gradient(200deg, rgba(255, 255, 255, 0.5), transparent 35% 60%, rgba(20, 89, 95, 0.35)),
+    repeating-linear-gradient(90deg, #dff3f0 0 2px, var(--green) 7px, var(--aqua) 15px, #5fa9a8 21px, #dff3f0 24px);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 84%);
+}
+
+[data-bs-theme="dark"] .hero::before {
+  opacity: 0.1;
+}
+
+[data-bs-theme="dark"] .hero::after {
+  opacity: 0.55;
 }
 
 .hero h1 {
@@ -210,6 +321,7 @@ main:focus {
    ============================================================================ */
 
 .card {
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   transition: all 0.3s ease;
   height: 100%;
@@ -218,7 +330,7 @@ main:focus {
 /* Only cards that lead somewhere react to the pointer */
 .card:has(a[href]):hover {
   border-color: var(--color-primary);
-  box-shadow: 0 8px 24px rgba(0, 102, 204, 0.1);
+  box-shadow: 0 8px 24px var(--color-glow);
   transform: translateY(-4px);
 }
 
@@ -264,7 +376,7 @@ main:focus {
 
 .badge-primary {
   background-color: var(--color-primary);
-  color: white;
+  color: var(--color-on-primary);
 }
 
 .badge-secondary {
@@ -279,16 +391,11 @@ main:focus {
 .chip {
   display: inline-block;
   padding: 0.5rem 1rem;
-  background-color: var(--bs-light);
-  border: 1px solid var(--color-border);
+  background-color: var(--color-chip);
   border-radius: 2rem;
   font-weight: 500;
   margin-right: 0.5rem;
   margin-bottom: 0.75rem;
-}
-
-[data-bs-theme="dark"] .chip {
-  background-color: rgba(255, 255, 255, 0.05);
 }
 
 /* ============================================================================
@@ -336,43 +443,12 @@ html {
 
 .timeline-item :is(p, li),
 .row > .col-md-6 > p,
-#ai .card-text {
+.card-text {
   max-width: 38rem;
 }
 
 .timeline-item .card-meta {
   max-width: 35rem;
-}
-
-/* ============================================================================
-   DARK MODE SUPPORT
-   ============================================================================ */
-
-[data-bs-theme="dark"] {
-  --bs-body-bg: #1a1a1a;
-  --bs-body-color: #f0f0f0;
-  --bs-border-color: #333;
-  --bs-light: #2d2d2d;
-  --bs-secondary-color: rgba(222, 226, 230, 0.8); /* muted text, 4.5:1 on section backgrounds */
-}
-
-[data-bs-theme="dark"] .btn-outline-secondary {
-  color: var(--color-text);
-  border-color: var(--color-border);
-}
-
-[data-bs-theme="dark"] .card {
-  background-color: #1f1f1f;
-  border-color: var(--color-border);
-}
-
-[data-bs-theme="dark"] .navbar {
-  background-color: rgba(26, 26, 26, 0.95) !important;
-}
-
-[data-bs-theme="dark"] .bg-body-secondary {
-  --bs-bg-opacity: 1;
-  background-color: rgba(45, 45, 45, var(--bs-bg-opacity)) !important;
 }
 
 /* ============================================================================
@@ -399,6 +475,19 @@ html {
 
   .navbar-nav {
     gap: 0.5rem !important;
+  }
+}
+
+/* No room beside the text: the glass becomes a strip under the navbar */
+@media (max-width: 1199.98px) {
+  .hero::after {
+    width: 100%;
+    height: 1.25rem;
+    clip-path: none;
+  }
+
+  .hero {
+    padding-top: 4rem !important;
   }
 }
 
