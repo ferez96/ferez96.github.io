@@ -166,6 +166,39 @@ a[href^="http"]:not([href^="https://ferez96.com"], [href^="http://ferez96.com"])
   --bs-btn-active-border-color: var(--color-primary-hover);
 }
 
+/* The buttons form an even block, and go on one line only where all of them fit.
+   Measured on the container, in rem, so it also holds with larger text. */
+:has(> .actions) {
+  container-type: inline-size;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(9.5rem, 34%), 1fr));
+  gap: 0.5rem;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+.actions > :first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 767.98px) {
+  .actions .btn {
+    --bs-btn-padding-x: 0.5rem;
+    --bs-btn-font-size: 1.0625rem;
+  }
+}
+
+@container (min-width: 48rem) {
+  .actions {
+    display: flex;
+    justify-content: center;
+    max-width: none;
+  }
+}
+
 .btn-outline-secondary {
   color: var(--color-text);
   border-color: var(--color-primary);
@@ -461,10 +494,6 @@ html {
     min-height: auto;
   }
 
-  .hero h1 {
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
-  }
-
   .hero p {
     font-size: 1rem;
   }
@@ -478,28 +507,76 @@ html {
   }
 }
 
-/* No room beside the text: the glass becomes a strip under the navbar */
-@media (max-width: 1199.98px) {
+/* Tablets: no room for the glass beside the text. Its light stays. */
+@media (min-width: 768px) and (max-width: 1199.98px) {
   .hero::after {
-    width: 100%;
-    height: 1.25rem;
-    clip-path: none;
+    display: none;
+  }
+}
+
+/* Phones: the first screen is a green field, with the slab of glass hanging above the
+   headline and white light falling from it. */
+@media (max-width: 767.98px) {
+  .hero {
+    --bs-secondary-color: #3a5356;
+    --color-text-light: #3a5356;
+    padding: 9rem 0 3rem;
+    text-align: left;
+    background-color: var(--color-band);
   }
 
-  .hero {
-    padding-top: 4rem !important;
+  [data-bs-theme="dark"] .hero {
+    --bs-secondary-color: #a5c2c1;
+    --color-text-light: #a5c2c1;
+  }
+
+  .hero .text-center {
+    text-align: left !important;
+    text-wrap: wrap;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.125rem, 10.5vw, 3.25rem);
+    line-height: 1.1;
+    text-wrap: balance;
+    -webkit-text-fill-color: var(--color-text);
+  }
+
+  .hero p {
+    margin-inline: 0;
+  }
+
+  .hero::before {
+    background: repeating-linear-gradient(112deg, transparent 0 2.5rem, #fff 4rem 4.75rem, transparent 6rem 8rem);
+    -webkit-mask-image: linear-gradient(250deg, #000, transparent 75%), linear-gradient(#000 40%, transparent);
+    mask-image: linear-gradient(250deg, #000, transparent 75%), linear-gradient(#000 40%, transparent);
+    opacity: 0.45;
+  }
+
+  .hero::after {
+    width: 58%;
+    height: 12rem;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 66%);
+  }
+
+  .hero .actions {
+    margin-inline: 0;
+  }
+
+  /* The icons carry the eye down the page */
+  h3 > .bi.text-primary {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 0.75rem;
+    border-radius: 0.75rem;
+    font-size: 1.375rem;
+    background-color: var(--color-band);
   }
 }
 
 @media (max-width: 480px) {
-  .hero {
-    padding: 2rem 0;
-  }
-
-  .hero h1 {
-    font-size: 1.5rem;
-  }
-
   .section-header h2 {
     font-size: 1.5rem;
   }
