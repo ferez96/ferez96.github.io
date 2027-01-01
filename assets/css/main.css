@@ -2,70 +2,79 @@
    CUSTOM DESIGN SYSTEM & OVERRIDES
    ============================================================================ */
 
-/* Palette: Aqua Splash #96cbd4 and Healing Green #b7e0d9, on pale stone. Both are too
-   light for text on a light page (1.6:1), so there they fill surfaces, and text and
-   links use the deep teal of the same glass. On dark surfaces they are the text colours.
+/* Inspired by the 500,000 dong note: aqua green running into peach and straw yellow, engraved
+   indigo ink, and lathe-work line patterns. The patterns in assets/img are our own drawings;
+   no part of the note is copied.
+   Green is too light for text on a light page (1.4:1), so there it fills surfaces and indigo is
+   the text and link colour. On dark surfaces green is the text colour.
    A section can set data-bs-theme itself to keep one look in both modes. */
 :root {
-  --aqua: #96cbd4;
   --green: #b7e0d9;
 }
 
 :root,
 [data-bs-theme="light"] {
-  --color-primary: #14595f;
-  --color-primary-hover: #0e4247;
+  --color-primary: #24407a;
+  --color-primary-hover: #182d5a;
   --color-on-primary: #fff;
-  --color-accent: #2c7a8c;
-  --color-text: #12292c;
-  --color-text-light: #4a6265;
-  --color-border: #d3dcda;
+  --color-accent: #2a6690;
+  --color-text: #16243f;
+  --color-text-light: #46566e;
+  --color-border: #d4dae0;
   --color-surface: #fff;
-  --color-chip: #e3f2ef;
+  --color-chip: #e1f1ee;
   --color-band: var(--green);
-  --color-glow: rgba(20, 89, 95, 0.16);
-  --bs-primary: #14595f;
-  --bs-primary-rgb: 20, 89, 95;
-  --bs-body-bg: #f7f6f4;
-  --bs-body-bg-rgb: 247, 246, 244;
-  --bs-body-color: #12292c;
-  --bs-border-color: #d3dcda;
-  --bs-secondary-color: #4a6265;
+  --color-glow: rgba(36, 64, 122, 0.16);
+  --note: linear-gradient(100deg, #b7e0d9 5%, #d9dfc9 28%, #f2d7c2 48%, #ebe0c0 62%, #b7e0d9 88%);
+  --line: linear-gradient(120deg, #24407a 20%, #2a7f8c 50%, #b0603a 85%);
+  --bs-primary: #24407a;
+  --bs-primary-rgb: 36, 64, 122;
+  --bs-body-bg: #f8f8f6;
+  --bs-body-bg-rgb: 248, 248, 246;
+  --bs-body-color: #16243f;
+  --bs-border-color: #d4dae0;
+  --bs-secondary-color: #46566e;
 }
 
 [data-bs-theme="dark"] {
   --color-primary: #b7e0d9;
   --color-primary-hover: #d3eee9;
-  --color-on-primary: #0c1b1e;
-  --color-accent: #96cbd4;
-  --color-text: #e9f4f2;
-  --color-text-light: #a5c2c1;
-  --color-border: #28474b;
-  --color-surface: #11272a;
-  --color-chip: #15363a;
-  --color-band: #15363a;
-  --color-glow: rgba(150, 203, 212, 0.14);
+  --color-on-primary: #101a2e;
+  --color-accent: #f0cdb0;
+  --color-text: #eaf1f5;
+  --color-text-light: #aabccc;
+  --color-border: #2c4060;
+  --color-surface: #17243c;
+  --color-chip: #1d3350;
+  --color-band: #1a3049;
+  --color-glow: rgba(183, 224, 217, 0.14);
+  --note: linear-gradient(100deg, #17394a 5%, #2a3447 28%, #45343f 48%, #3a3740 62%, #17394a 88%);
+  --line: linear-gradient(120deg, #b7e0d9 20%, #96cbd4 50%, #f0cdb0 85%);
   --bs-primary: #b7e0d9;
   --bs-primary-rgb: 183, 224, 217;
-  --bs-body-bg: #0c1b1e;
-  --bs-body-bg-rgb: 12, 27, 30;
-  --bs-body-color: #e9f4f2;
-  --bs-border-color: #28474b;
-  --bs-secondary-color: #a5c2c1;
+  --bs-body-bg: #101a2e;
+  --bs-body-bg-rgb: 16, 26, 46;
+  --bs-body-color: #eaf1f5;
+  --bs-border-color: #2c4060;
+  --bs-secondary-color: #aabccc;
   color-scheme: dark;
 }
 
 /* Full-width colour band. Muted text is darker on it, to stay above 4.5:1. */
 .band {
-  --bs-secondary-color: #3a5356;
-  --color-text-light: #3a5356;
+  --bs-secondary-color: #3c4b62;
+  --color-text-light: #3c4b62;
   color: var(--color-text);
   background-color: var(--color-band);
 }
 
+.band-note {
+  background-image: var(--note);
+}
+
 [data-bs-theme="dark"] .band:not([data-bs-theme]) {
-  --bs-secondary-color: #a5c2c1;
-  --color-text-light: #a5c2c1;
+  --bs-secondary-color: #aabccc;
+  --color-text-light: #aabccc;
 }
 
 /* ============================================================================
@@ -281,8 +290,11 @@ main:focus {
    ============================================================================ */
 
 .hero {
+  --bs-secondary-color: #3c4b62;
+  --color-text-light: #3c4b62;
   position: relative;
   isolation: isolate;
+  background: var(--note);
   overflow: hidden;
   padding: 6rem 0;
   text-align: center;
@@ -292,41 +304,37 @@ main:focus {
   justify-content: center;
 }
 
-/* Ribbed glass on the right, and the light it throws across the stone */
+/* The engraving: fine waves across the field, and a rosette beside the text. Both are masks,
+   so the ink can change colour along the line as it does on the note. */
 .hero::before,
 .hero::after {
   content: "";
   position: absolute;
   z-index: -1;
   pointer-events: none;
+  background: var(--line);
 }
 
 .hero::before {
   inset: 0;
-  background: repeating-linear-gradient(112deg, transparent 0 3.5rem, var(--aqua) 5.5rem, var(--green) 6.5rem, transparent 8rem 11rem);
-  -webkit-mask: linear-gradient(285deg, #000 5%, transparent 60%), linear-gradient(#000 60%, transparent);
-  -webkit-mask-composite: source-in;
-  mask: linear-gradient(285deg, #000 5%, transparent 60%) intersect, linear-gradient(#000 60%, transparent);
-  opacity: 0.38;
+  -webkit-mask: url("../img/waves.svg?v=1") 0 0 / 15rem;
+  mask: url("../img/waves.svg?v=1") 0 0 / 15rem;
+  opacity: 0.16;
 }
 
 .hero::after {
-  top: 0;
-  right: 0;
-  width: min(15vw, calc(50vw - 30rem)); /* stays clear of the headline */
-  height: 86%;
-  background:
-    linear-gradient(200deg, rgba(255, 255, 255, 0.5), transparent 35% 60%, rgba(20, 89, 95, 0.35)),
-    repeating-linear-gradient(90deg, #dff3f0 0 2px, var(--green) 7px, var(--aqua) 15px, #5fa9a8 21px, #dff3f0 24px);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 84%);
+  top: calc(50% - 16rem);
+  left: calc(50% + 29rem); /* stays clear of the headline */
+  width: 32rem;
+  height: 32rem;
+  -webkit-mask: url("../img/rosette.svg?v=1") center / contain no-repeat;
+  mask: url("../img/rosette.svg?v=1") center / contain no-repeat;
+  opacity: 0.75;
 }
 
-[data-bs-theme="dark"] .hero::before {
-  opacity: 0.1;
-}
-
-[data-bs-theme="dark"] .hero::after {
-  opacity: 0.55;
+[data-bs-theme="dark"] .hero {
+  --bs-secondary-color: #c0cedb;
+  --color-text-light: #c0cedb;
 }
 
 .hero h1 {
@@ -335,7 +343,7 @@ main:focus {
   line-height: 1.2;
   margin-bottom: 1rem;
   padding-bottom: 0.1em; /* the gradient ends at the box, and would cut off g, p and y */
-  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  background: linear-gradient(100deg, var(--color-primary) 30%, var(--color-accent));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -507,27 +515,24 @@ html {
   }
 }
 
-/* Tablets: no room for the glass beside the text. Its light stays. */
+/* Tablets: the rosette moves into the corner, lighter, since it comes near the text */
 @media (min-width: 768px) and (max-width: 1199.98px) {
   .hero::after {
-    display: none;
+    top: -15rem;
+    left: auto;
+    right: -15rem;
+    width: 28rem;
+    height: 28rem;
+    opacity: 0.4;
   }
 }
 
-/* Phones: the first screen is a green field, with the slab of glass hanging above the
-   headline and white light falling from it. */
+/* Phones: the rosette is the opening picture, above the headline */
 @media (max-width: 767.98px) {
   .hero {
-    --bs-secondary-color: #3a5356;
-    --color-text-light: #3a5356;
-    padding: 9rem 0 3rem;
+    padding: 10rem 0 3rem;
     text-align: left;
-    background-color: var(--color-band);
-  }
-
-  [data-bs-theme="dark"] .hero {
-    --bs-secondary-color: #a5c2c1;
-    --color-text-light: #a5c2c1;
+    background: linear-gradient(rgba(255, 255, 255, 0) 35%, var(--color-band) 80%), var(--note);
   }
 
   .hero .text-center {
@@ -539,24 +544,18 @@ html {
     font-size: clamp(2.125rem, 10.5vw, 3.25rem);
     line-height: 1.1;
     text-wrap: balance;
-    -webkit-text-fill-color: var(--color-text);
   }
 
   .hero p {
     margin-inline: 0;
   }
 
-  .hero::before {
-    background: repeating-linear-gradient(112deg, transparent 0 2.5rem, #fff 4rem 4.75rem, transparent 6rem 8rem);
-    -webkit-mask-image: linear-gradient(250deg, #000, transparent 75%), linear-gradient(#000 40%, transparent);
-    mask-image: linear-gradient(250deg, #000, transparent 75%), linear-gradient(#000 40%, transparent);
-    opacity: 0.45;
-  }
-
   .hero::after {
-    width: 58%;
-    height: 12rem;
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 66%);
+    top: -8rem;
+    left: auto;
+    right: -6.5rem;
+    width: 21rem;
+    height: 21rem;
   }
 
   .hero .actions {
